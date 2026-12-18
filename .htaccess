@@ -1,0 +1,24 @@
+# dhihar.tech — Apache 2.4 (requires mod_headers; merge with any existing
+# .htaccess instead of overwriting it, and confirm the host honours it).
+# CSP is scoped to index.html: its sha256 hashes match home-preview.html
+# exactly. Audit other pages before widening CSP site-wide.
+# Before enabling HSTS includeSubDomains, confirm every subdomain is HTTPS.
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+  <If "%{HTTPS} == 'on'">
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  </If>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(self), screen-wake-lock=(), usb=(), xr-spatial-tracking=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  <FilesMatch "^index\.html$">
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-0mBYRHuXRtQh+sUq8f03mWJ9JJ4/oX17pxwCPsCYXMg='; style-src 'sha256-4ugG0XitMKNmEqFUFXQ22j8AsbHN6ihxFgCDHWR7k1M='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+  </FilesMatch>
+</IfModule>

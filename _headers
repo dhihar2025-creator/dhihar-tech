@@ -1,0 +1,22 @@
+# dhihar.tech — Cloudflare Pages / Netlify
+# Place this file in the published site root (same folder as index.html).
+# CSP is scoped to the homepage: its sha256 hashes match home-preview.html
+# exactly. Audit other pages before widening CSP to /* (their inline
+# styles/scripts would need their own hashes or external files).
+# Before enabling HSTS includeSubDomains, confirm every subdomain is HTTPS.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(self), screen-wake-lock=(), usb=(), xr-spatial-tracking=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+/
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-0mBYRHuXRtQh+sUq8f03mWJ9JJ4/oX17pxwCPsCYXMg='; style-src 'sha256-4ugG0XitMKNmEqFUFXQ22j8AsbHN6ihxFgCDHWR7k1M='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests
+
+/index.html
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-0mBYRHuXRtQh+sUq8f03mWJ9JJ4/oX17pxwCPsCYXMg='; style-src 'sha256-4ugG0XitMKNmEqFUFXQ22j8AsbHN6ihxFgCDHWR7k1M='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests
