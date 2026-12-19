@@ -1,6 +1,6 @@
 # dhihar.tech — Cloudflare Pages / Netlify
 # Place this file in the published site root (same folder as index.html).
-# CSP is scoped to the homepage: its sha256 hashes match home-preview.html
+# CSP is scoped to the homepage: its sha256 hashes match index.html
 # exactly. Audit other pages before widening CSP to /* (their inline
 # styles/scripts would need their own hashes or external files).
 # Before enabling HSTS includeSubDomains, confirm every subdomain is HTTPS.
@@ -16,7 +16,7 @@
   X-Permitted-Cross-Domain-Policies: none
 
 /
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-0mBYRHuXRtQh+sUq8f03mWJ9JJ4/oX17pxwCPsCYXMg='; style-src 'sha256-4ugG0XitMKNmEqFUFXQ22j8AsbHN6ihxFgCDHWR7k1M='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-dWGvqZf+qhmJ1MEjtObK3ZnShstqi5IVT9ob7g2ETOc=' 'sha256-D8jikiuCV9T3Tmx/wGvU65l1dM+TuMbbClPn4RnNTuc='; style-src 'sha256-FQFEsMkWG8EudyMFhi80PDIBB7yKzDIox7tvSNe5RJw='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests
 
 /index.html
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-0mBYRHuXRtQh+sUq8f03mWJ9JJ4/oX17pxwCPsCYXMg='; style-src 'sha256-4ugG0XitMKNmEqFUFXQ22j8AsbHN6ihxFgCDHWR7k1M='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'sha256-dWGvqZf+qhmJ1MEjtObK3ZnShstqi5IVT9ob7g2ETOc=' 'sha256-D8jikiuCV9T3Tmx/wGvU65l1dM+TuMbbClPn4RnNTuc='; style-src 'sha256-FQFEsMkWG8EudyMFhi80PDIBB7yKzDIox7tvSNe5RJw='; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests

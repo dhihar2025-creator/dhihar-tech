@@ -11,9 +11,15 @@
 | `assets/brand/logo.png` | شعار ظهار |
 | `.htaccess` | حماية Apache / Hostinger: ترويسات أمان وCSP صارمة للصفحة الرئيسية |
 | `_headers` | نفس الحماية لمنصات Cloudflare Pages / Netlify (يتجاهلها GitHub Pages وHostinger) |
-| `CNAME` | النطاق dhihar.tech لاستخدام GitHub Pages |
 | `.nojekyll` | يمنع GitHub Pages من معالجة الملفات بـ Jekyll |
 | `docs/security/` | ملفات حماية nginx وشرح تفعيل السيكيورتي |
+| `robots.txt` و`sitemap.xml` | لمحركات البحث، تعمل بعد ربط النطاق dhihar.tech |
+| `site.webmanifest` و`favicon.ico` و`assets/brand/icon-*.png` | أيقونات الموقع والجوال |
+| `assets/brand/og-image.jpg` | صورة المشاركة في واتساب وتويتر وفيسبوك (1200×630) |
+| `assets/brand/logo-400.webp` و`logo-240.webp` | نسخ خفيفة من الشعار لتسريع التحميل |
+| `404.html` | صفحة الخطأ عند فتح رابط غير موجود |
+
+> ملاحظة CSP: أي تعديل على `<style>` أو `<script>` داخل `index.html` يغيّر بصمات sha256، فيجب تحديثها في وسم CSP داخل الصفحة وفي `_headers` و`.htaccess`.
 
 ## ⚠️ قبل أي نشر — اقرأ هذا
 
